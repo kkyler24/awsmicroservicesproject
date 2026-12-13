@@ -1,6 +1,8 @@
 # Home Price Lab
 
-I started this project to learn how to serve housing-price predictions through a Python API and package it with Docker. When I came back to it for my portfolio, I wanted people to be able to try the pricing tool without running a server or setting up AWS.
+I built this as a DevOps capstone to practice deploying a Python Flask microservice on AWS and working with CircleCI. I completed the AWS deployment, then took it down so I wouldn’t keep paying for cloud resources just to show the project.
+
+When I revisited it for my portfolio, I refactored the pricing experience into a static demo on GitHub Pages. You can try it in your browser without an AWS account or a running backend.
 
 ![Home Price Lab showing a $352,000 estimate for a 1,600 sq ft home in fictional Maple Terrace, with three comparable sales and the calculation below.](assets/home-price-lab.jpg)
 
@@ -12,7 +14,7 @@ Pick a fictional market and enter a home’s square footage. The app finds the m
 
 ## What it shows
 
-- **The original microservice:** Python and Flask for the prediction endpoint, with a Dockerfile and a CircleCI configuration in the repo.
+- **The original DevOps capstone:** A Python Flask prediction API, Docker for packaging, CircleCI for continuous integration, and AWS for deployment.
 - **The browser demo:** HTML, CSS, and JavaScript, with the calculation separate from the interface so it can be tested on its own. GitHub Pages serves the files, and the pricing inputs stay in the browser.
 
 I left the original Flask code in the repo to show where the project started. The live demo uses fictional sales instead of the original model. [Scikit-learn documented ethical concerns with the Boston Housing dataset](https://scikit-learn.org/1.0/modules/generated/sklearn.datasets.load_boston.html), and fictional sales let me show exactly where each number comes from. The demo is for learning, not an appraisal.
