@@ -63,9 +63,3 @@ I've also incorporated tests for pricing calculations and input limits, along wi
 | Code Quality | Pylint, Hadolint |
 | Development Automation | Makefile, Shell Scripting |
 | Version Control & Hosting | Git, GitHub, GitHub Pages |
-
----
-
-**Engineering with Purpose**
-
-Always learning. Always building. Always improving.
