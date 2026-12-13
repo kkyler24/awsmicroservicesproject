@@ -1,23 +1,71 @@
-# Home Price Lab
+# 🏡 Home Price Lab
 
-I built and completed this project as a DevOps capstone. The goal was to take a pretrained housing-price model, serve predictions through a Python API, and deploy the service on AWS using Docker and CircleCI.
+From an AWS DevOps capstone to an interactive housing price application.
 
-The version you can try today is a static refactor on GitHub Pages. It runs in the browser and uses fictional comparable sales in place of the original model.
+Home Price Lab originally started as the culmination of my DevOps studies, bringing together cloud infrastructure, containerization, API development, continuous integration, and automated code quality checks into one project.
+
+The idea was to take a pretrained housing price prediction model and transform it into a functional application that could be packaged, tested, and deployed in a cloud environment. It was an opportunity to bring several technologies together and gain hands-on experience across the software development and deployment lifecycle.
+
+Since completing the original AWS implementation, I've revisited and refactored the project into an interactive, browser-based application hosted on GitHub Pages.
 
 ![Home Price Lab showing a $352,000 estimate for a 1,600 sq ft home in fictional Maple Terrace, with three comparable sales and the calculation below.](assets/home-price-lab.jpg)
 
 [**Try Home Price Lab**](https://kkyler24.github.io/awsmicroservicesproject/)
 
-## What I built and ran
+## ⚙️ Behind the Build
 
-**The prediction API.** I used [Flask and Python](app.py) to serve a pretrained scikit-learn model over HTTP. The API turned a JSON request into a pandas DataFrame, passed it to the model, and returned a price prediction as JSON. [The sample request](make_prediction.sh) shows what a caller sent to the API.
+The original capstone brought together several core areas of DevOps and software engineering.
 
-**Docker and AWS.** I packaged the Flask service and its Python dependencies with [Docker](Dockerfile) so the same service could run locally and in the deployment environment. The [local runner](run_docker.sh) built the image and exposed the API on port 8000. I completed the capstone by deploying the containerized service on AWS.
+### 🐍 Python & API Development
 
-**Make and CircleCI.** I used the [Makefile](Makefile) to group dependency installation and linting into reusable commands. Hadolint checked the Dockerfile and Pylint checked the Python code. The [CircleCI configuration](.circleci/config.yml) installed and cached dependencies and called those checks. It also references a legacy `make test` target that isn't defined in this checkout.
+Using Python, Flask, pandas, and scikit-learn, I exposed a pretrained housing price prediction model through a REST API.
 
-## What runs today
+The Flask application accepts property information through a JSON request, processes the input, and returns a housing price prediction through the `/predict` endpoint.
 
-The [static demo](docs/index.html) uses HTML, CSS, and JavaScript on GitHub Pages. It calculates an estimate in the browser using the median price per square foot from three fictional sales and shows the numbers behind it. The [estimator tests](tests/estimate.test.mjs) cover the calculation and input limits.
+### 🐳 Docker & Containerization
 
-To try it locally, run `python3 -m http.server 8000 --directory docs` from the repo root and open `http://localhost:8000`. To run the current tests, use `node --test tests/estimate.test.mjs` with Node.js 20 or newer.
+I packaged the application and its dependencies into a Docker container, creating a consistent environment for running the service.
+
+The Dockerfile defines the application environment, while the accompanying shell scripts support local container execution and API testing.
+
+### ☁️ AWS & Cloud Deployment
+
+I deployed the original application on AWS, bringing together the application, containerization, and cloud infrastructure components.
+
+### 🔄 Continuous Integration with CircleCI
+
+I used CircleCI to automate dependency installation and code quality checks, helping identify potential issues earlier in the development lifecycle.
+
+The Makefile brings several development tasks together, including:
+
+- Python dependency installation
+- Python code analysis with Pylint
+- Dockerfile validation with Hadolint
+- Automated code quality checks
+
+These tools helped reinforce the importance of repeatable development processes, consistent configurations, and automated validation.
+
+## 💻 Refactoring for GitHub Pages
+
+The latest iteration separates the pricing logic from the user interface, allowing the application to run directly in the browser.
+
+I've also incorporated tests for pricing calculations and input limits, along with an interactive interface that generates estimated property values using fictional comparable sales.
+
+## 🛠️ Technologies & Tools
+
+| Area | Technologies |
+| --- | --- |
+| Application Development | Python, Flask |
+| Machine Learning & Data | pandas, scikit-learn |
+| Cloud Infrastructure | AWS |
+| Containerization | Docker |
+| Continuous Integration | CircleCI |
+| Code Quality | Pylint, Hadolint |
+| Development Automation | Makefile, Shell Scripting |
+| Version Control & Hosting | Git, GitHub, GitHub Pages |
+
+---
+
+**Engineering with Purpose**
+
+Always learning. Always building. Always improving.
