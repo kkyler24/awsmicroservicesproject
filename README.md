@@ -10,7 +10,7 @@ Since completing the original AWS implementation, I've revisited and refactored 
 
 ![Home Price Lab showing a $352,000 estimate for a 1,600 sq ft home in fictional Maple Terrace, with three comparable sales and the calculation below.](assets/home-price-lab.jpg)
 
-[**Try Home Price Lab**](https://kkyler24.github.io/home-price-lab/)
+[**Try Home Price Lab**](https://kkyler24.github.io/awsmicroservicesproject/)
 
 ## ⚙️ Behind the Build
 
