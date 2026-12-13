@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Home Price Lab | Ky Kyler</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap mast"><span>KY KYLER / PROJECT LAB</span><a href="https://github.com/kkyler24/awsmicroservicesproject">Source code ↗</a></div></header>
+<main class="wrap">
+<section class="intro" aria-labelledby="title">
+<p class="eyebrow">01 / MICROSERVICES PROJECT</p>
+<h1 id="title">Home Price Lab</h1>
+<p>See how a home’s size and similar sales affect an estimate. This browser-only demo revisits my original Flask microservice. It uses fictional sales, not the legacy model or live market data.</p>
+</section>
+<div class="workspace">
+<section class="panel" aria-labelledby="input-title">
+<p class="eyebrow">01 / INPUTS</p>
+<h2 id="input-title">Describe the home</h2>
+<form id="estimate-form">
+<label for="market">Sample market</label>
+<select id="market" name="market"><option value="harbor">Harbor Point</option><option value="maple">Maple Terrace</option></select>
+<label for="size">Living area (sq ft)</label>
+<input id="size" name="size" type="number" min="500" max="4000" step="1" value="1500" required aria-describedby="size-help">
+<small id="size-help">Enter a whole number from 500 to 4,000.</small>
+<button type="submit" id="calculate" disabled>Calculate estimate</button>
+</form>
+<noscript><p>Turn on JavaScript to use this demo.</p></noscript>
+</section>
+<section class="panel result" aria-labelledby="result-title">
+<p class="eyebrow">02 / OUTPUT</p>
+<h2 id="result-title">Illustrative estimate</h2>
+<div role="status" aria-live="polite"><p class="price" id="price">Not calculated</p><p class="calculation" id="calculation">Use the form to calculate an estimate.</p></div>
+<p class="disclaimer">Demo only. Not an appraisal or a real market price.</p>
+</section>
+</div>
+<section class="panel evidence" aria-labelledby="evidence-title">
+<p class="eyebrow">03 / SHOW THE WORK</p>
+<h2 id="evidence-title">What went into the estimate?</h2>
+<p>The estimator takes the middle price per square foot from three fictional sales, then multiplies it by the home’s size. The inputs stay in your browser.</p>
+<table><caption id="comparables-caption">Fictional comparable sales</caption>
+<thead><tr><th scope="col">Sale</th><th scope="col">Sq ft</th><th scope="col">Price</th><th scope="col">$/sq ft</th></tr></thead>
+<tbody id="comparables"></tbody></table>
+</section>
+</main>
+<footer class="wrap">A portfolio demo by Ky Kyler. No account, API, or AWS deployment required.</footer>
+</body></html>

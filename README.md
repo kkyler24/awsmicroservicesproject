@@ -1,4 +1,22 @@
-<include a CircleCI status badge, here>
+# Home Price Lab
+
+I started this project to practice turning a Python housing-price API into a service I could run in Docker. The browser demo brings back the pricing idea without needing an AWS account or a Python server.
+
+## Browser demo
+
+[Open Home Price Lab](https://kkyler24.github.io/awsmicroservicesproject/).
+
+The demo uses HTML, CSS, and JavaScript. Pick a fictional market and enter a home’s square footage. The page shows three sample sales and multiplies their median price per square foot by your input. It does not collect data, call the Flask API, or use the original model. It is not an appraisal.
+
+To try it locally: run `python3 -m http.server 8000 --directory docs` and open `http://localhost:8000`. Run the estimator tests with `node --test tests/estimate.test.mjs` (Node 20+). Only `docs/` is intended for GitHub Pages.
+
+## Why the model changed
+
+The original course exercise used a pretrained model based on the Boston Housing dataset. The [scikit-learn maintainers documented ethical problems with the dataset](https://scikit-learn.org/1.0/modules/generated/sklearn.datasets.load_boston.html). The demo uses synthetic comparable sales and a simple, inspectable calculation instead. It does not claim the original model’s behavior or accuracy.
+
+## Original course project (archive)
+
+The Flask API, Dockerfile, and deployment scripts below are preserved for reference; those instructions are historical and the backend is not part of this demo.
 
 ## Ky's Project Overview
 
